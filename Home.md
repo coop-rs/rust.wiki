@@ -2,7 +2,7 @@
 
 ### Summary
 
-Highly controversial, and possibly not much beneficial, attempt to improve (CPU) cache efficiency (and, hopefully, but less likely, decrease CPU usage) for heap (de)allocation/resizing in Rust. Specific/only applicable to Rust (or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators).
+Highly controversial, and possibly not much beneficial, attempt to improve (CPU) cache efficiency (and, hopefully, but less likely, decrease CPU cycles) for heap (de)allocation/resizing in Rust. Specific/only applicable to Rust (or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators).
 
 ### Disambiguation
 
