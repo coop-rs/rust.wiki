@@ -50,7 +50,7 @@ Allocators can store metadata (together with the allocated data) - even without 
 
 However, such allocation, deallocation and resize has to access that metadata from that location (next to the user's allocated data). If the application is not using the allocated data near that moment (soon after allocation, or just before deallocation or resizing), this increases the cache reloads/noise.
 
-Also, many use cases of `Vec` (and similar resizable containers) initiate them at multiples of (mainstream) cache line. (And even if initialized smaller, if such a `Vec`, or anything based on `RawVec`, grows, it very soon gets to multiples of cache line, since `RawVec::grow_amortized` grows exponentially.) But, if this (adjacent) metadata size varies between allocators, the overall data size may be more difficult to optimize, so as to make the total size ("pure" + meta data) a multiple of cache line.
+Also, many use cases of `Vec` (and similar resizable containers) initiate them at multiples of (mainstream) cache line. (And even if initialized smaller, if such a `Vec`, or anything based on [`RawVec`](https://doc.rust-lang.org/nightly/nomicon/vec/vec-raw.html), grows, it very soon gets to multiples of cache line, since [`RawVec::grow_amortized(...)`](https://doc.rust-lang.org/nightly/src/alloc/raw_vec.rs.html#379) grows exponentially.) But, if this (adjacent) metadata size varies between allocators, the overall data size may be more difficult to optimize, so as to make the total size ("pure" + meta data) a multiple of cache line.
 
 **TODO** Combine both: Passing metadata around, or storing it left of the allocated data (or neither). Have this configurable: Instead of a `bool` const generic, pass an `enum` representing this preference. Then have two `where` bounds:
 - one for `usize` of metadata passed around, and
@@ -107,7 +107,7 @@ TODO explain more.
 - Primarily, and initially, `Vec`, `VecDeque` and `RawVec` (MVP complete, not tested, not benchmarked).
 - Possibly `String` and related ([`Cow`](https://doc.rust-lang.org/nightly/alloc/borrow/enum.Cow.html), [`ToOwned`](https://doc.rust-lang.org/nightly/alloc/borrow/trait.ToOwned.html)).  (MVP mostly complete, not tested, not benchmarked. Please help.)
 - Hopefully [`HashMap`](https://doc.rust-lang.org/nightly/std/collections/hash_map/struct.HashMap.html)/[`HashSet`](https://doc.rust-lang.org/nightly/std/collections/hash_set/struct.HashSet.html), [`BTreeMap`](https://doc.rust-lang.org/nightly/alloc/collections/btree_map/struct.BTreeMap.html)/[`BTreeSet`](https://doc.rust-lang.org/nightly/alloc/collections/btree_set/struct.BTreeSet.html))
-- Unlikely (possible, but with little benefit - as per above), and more involving the compiler & the language internals: `Box`, `Rc`, `Arc`.
+- Unlikely (possible, but with little benefit - as per above), and would need major changes in the compiler: `Box`, `Rc`, `Arc`.
 
 ## Development
 
