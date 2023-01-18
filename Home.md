@@ -1,6 +1,14 @@
-## Summary & Disambiguation
+## Cooperative (de)allocation
 
-Highly controversial, and possibly not much beneficial, attempt to improve CPU and cache efficiency for heap (de)allocations/resizing in Rust. This is **not** related/specific to Rust co-routines (`async/await`), neither to any cooperative multitasking/scheduling.
+### Summary
+
+Highly controversial, and possibly not much beneficial, attempt to improve cache efficiency (and, less likely, CPU usage efficiency) for heap (de)allocation/resizing in Rust. Specific/only applicable to Rust (or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators).
+
+### Disambiguation
+
+**Not** related/specific to Rust co-routines (`async/await`), neither to any cooperative multithreading/multitasking/scheduling.
+
+### Status
 
 Proof of concept is close to the benchmarking phase. Help, (with building `cargo` as a part of `rust` build; and with internal compiler errors) as per below (or with any insights), please.
 
@@ -63,4 +71,8 @@ HIGHLY compatible. To be explained here.
 - Primarily, and initially, `Vec`, `VecDeque` and `RawVec` (MVP complete, not tested, not benchmarked).
 - Possibly `String` and related ([`Cow`](https://doc.rust-lang.org/nightly/alloc/borrow/enum.Cow.html), [`ToOwned`](https://doc.rust-lang.org/nightly/alloc/borrow/trait.ToOwned.html)).  (MVP mostly complete, not tested, not benchmarked. Please help.)
 - Hopefully [`HashMap`](https://doc.rust-lang.org/nightly/std/collections/hash_map/struct.HashMap.html)/[`HashSet`](https://doc.rust-lang.org/nightly/std/collections/hash_set/struct.HashSet.html), [`BTreeMap`](https://doc.rust-lang.org/nightly/alloc/collections/btree_map/struct.BTreeMap.html)/[`BTreeSet`](https://doc.rust-lang.org/nightly/alloc/collections/btree_set/struct.BTreeSet.html))
-- Possible, but with unlikely benefit (as per above), and more involved in the compiler & the language internals: `Box`, `Rc`, `Arc`.
+- Unlikely (possible, but with little benefit - as per above), and more involving the compiler & the language internals: `Box`, `Rc`, `Arc`.
+
+## Development
+
+See [Contributing](Contributing.md).
