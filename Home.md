@@ -75,4 +75,4 @@ HIGHLY compatible. To be explained here.
 
 ## Development
 
-See [Contributing](Contributing.md).
+See [Contributing](Contributing).
