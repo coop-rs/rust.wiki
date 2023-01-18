@@ -2,7 +2,11 @@
 
 ### Summary
 
-Highly controversial, and possibly not much beneficial, attempt to improve (CPU) cache efficiency (and, hopefully, but less likely, decrease CPU cycles) for heap (de)allocation/resizing in Rust. Specific/only applicable to Rust (or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators).
+- Highly controversial.
+- Possibly not much beneficial.
+- Aiming to improve (CPU) cache usage.
+- Hoping for (but less likely so) to decrease CPU cycles).
+- For heap (de)allocation/resizing in Rust. (Specific/only applicable to Rust - or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators, plus some good generics...).
 
 ### Disambiguation
 
@@ -18,7 +22,7 @@ When de-allocating, all that Rust passes through the (standard) allocator API is
 
 ## How (in short)
 
-Rust could keep some extra metadata along every smart pointer. (This metadata would come from the allocator's new functions `co_allocate, co_allocate_zeroed, co_grow, co_grow_zeroed, co_shrink`.) Then Rust could pass that metadata back (to the allocator) when de-allocating (or  resizing). That hopefully saves the allocator (listing the highest benefit first):
+Rust could keep some extra metadata along every smart pointer. (This metadata would come from the allocator's new functions `co_allocate, co_allocate_zeroed, co_grow, co_grow_zeroed, co_shrink`.) Then Rust could pass that metadata back (to the allocator) when de-allocating (or resizing). That hopefully saves the allocator (listing the highest benefit first):
 - data cache access (looking up auxiliary/hashmap-like record(s) for the given pointer, or its hash, and/or the allocated data length...), and
 - code cache access (no need to re-calculate the hash, or its precursor), and
 - CPU cycles (calculating the hash, or its precursor, and locating the related entries) - least likely benefit (since this gain is decreased by CPU cycles needed to move the metadata around).
@@ -44,15 +48,15 @@ Hence, (in general) this would be much less beneficial (or even detrimental) for
 
 Allocators can store metadata (together with the allocated data) - even without passing it around. How? They can put it "left" of the allocated data: At (consecutive) addresses just below the returned pointer. Then the allocator could read such metadata (and update it, if necessary) on deallocation/resize. This is allocator-agnostic, as the size of metadata can vary from one allocator to another.
 
-However, such allocation, deallocation and resize has to access that metadata from that location (next to the user's allocated data). If the application is not using the allocated data near that moment, this increases the cache reloads.
+However, such allocation, deallocation and resize has to access that metadata from that location (next to the user's allocated data). If the application is not using the allocated data near that moment (soon after allocation, or just before deallocation or resizing), this increases the cache reloads/noise.
 
-Also, many resizable data structures (like `Vec`) are designed to grow in multiples of cache page length. If this (adjacent) metadata size varies between allocators, the data structure size may be more difficult to optimize (to make the total size a multiple of cache page length).
+Also, many use cases of `Vec` (and similar resizable containers) initiate them at multiples of (mainstream) cache line. (And even if initialized smaller, if such a `Vec`, or anything based on `RawVec`, grows, it very soon gets to multiples of cache line, since `RawVec::grow_amortized` grows exponentially.) But, if this (adjacent) metadata size varies between allocators, the overall data size may be more difficult to optimize, so as to make the total size ("pure" + meta data) a multiple of cache line.
 
 **TODO** Combine both: Passing metadata around, or storing it left of the allocated data (or neither). Have this configurable: Instead of a `bool` const generic, pass an `enum` representing this preference. Then have two `where` bounds:
 - one for `usize` of metadata passed around, and
 - one for the `usize` of metadata stored left of the allocated data.
 
-Then change the initial size: Subtract the size of metadata left of the allocated data (so that it all fits into a multiple of cache page length).
+Then change the **minimum** "pure" data size (in `RawVec::grow_amortized`, initialization, and similar): Subtract the size of metadata left of the allocated data (so that it all fits into a multiple of cache line).
 
 ## Controversy & How: Choice, Complexity, Safety, Compatible
 
