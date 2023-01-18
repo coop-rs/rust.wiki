@@ -112,3 +112,7 @@ TODO explain more.
 ## Development
 
 See [Contributing](Contributing).
+
+## Side Fruit
+- Reported and help with minimizing ICE [rust-lang/rust #106994](https://github.com/rust-lang/rust/issues/106994) (<- [rust-lang/rust #106473](https://github.com/rust-lang/rust/issues/106473) <- [rust-lang/rust #105573](https://github.com/rust-lang/rust/issues/105573)).
+- Reported a false positive warning [rust-lang/rust #106545](https://github.com/rust-lang/rust/issues/106545) (which got fixed in `nightly` in January 2023).
