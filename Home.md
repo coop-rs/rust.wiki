@@ -58,19 +58,23 @@ Then change the initial size: Subtract the size of metadata left of the allocate
 
 ### Choice
 
-HIGHLY configurable with `const` generics. To be explained here.
+Whether a type is "cooperative" is highly configurable with `const` generics. The user (developer) provides value of a `const` generic `bool` parameter called `COOP_PREFERRED`. That indicates whether this type should use cooperative (de)allocation.
+
+There are also "weighted" versions (for `Vec` such version is `WeVec` - name can be discussed). Such types accept an integral `const` generic "weight" (suggested `u8`). Then the actual `rustc` target, and/or some configuration parameter (to be discussed), specify the threshold. "Weighted" types with their "weight" above the threshold operate as "cooperative"; otherwise they operate as "non-cooperative".
+
+If the user doesn't provide a `const` generic parameter `COOP_PREFERRED`, then the type uses its default. Again, that will (hopefully) be configurable per build (or at least per target).
 
 ### Rust internal complexity
 
 Adding the new functions to the `Allocator` API (listed above; with defaults/fallbacks) is easy. Implementing them is up to the allocator, and out of scope here. (Do you know of any allocators written primarily in `Rust` - rather than in C - with developers open to adding new functionality? Please connect us.)
 
-However, most of the work in Rust (`alloc`/`std` and `core`) is about storing and handling the metadata, the developer's choices and defaults.
+However, most of the work in Rust (`alloc`/`std` and `core`) is about storing and handling the metadata, and adding the `const` generic parameters (and their `where` bounds)for the developer's choices and defaults.
 
 This affects a lot of `Vec, VecDeque` (and RawVec`) in `library/alloc` (which is aliased to `library/std`). Implementing this for `String`  affects `Cow` and `ToOwned` (in `library/core`), too.
 
 Questions
-- about names of new methods (`Vec::new_co`)
-- when adding the preference flag to structs/enums/traits that currently only work with the `global` allocator, should we add the allocator generic parameter (and related methods that accept the allocator instance, similar to the existing `Vec::new_in`), too?
+- Names of new methods (`Vec::new_co`) and types (`WeVec - see above)...
+- There are smart pointers (and similar/related) structs/enums/traits that currently only work with the `global` allocator (for example, `String`). When adding the `COOP_PREFERRED` preference flag, should we add the allocator generic parameter, too? (Then we'd need related methods that accept the allocator instance, similar to the existing `Vec::new_in`.) If we ever want this, it has to be now.
 
 ### Application complexity
 
@@ -82,13 +86,17 @@ However, "upgrading" is not possible. That's unless we make the "cooperative" ve
 
 ### Safety
 
-HIGHLY safe. To be explained here.
+HIGHLY safe. TODO explain here.
+Safe Rust code will work fine. `unsafe` code will work, even if it dismantles raw parts of `Vec` (and similar), as far as it uses the type's functions (rather than using `unsafe` to cast the smart pointer parts to some other types and extract parts manually).
+
+However, TODO Fix/check MVP code where constructing `Vec` and similar from raw parts. Investigate if we could make it work for non-cooperative versions only. (E.g. `panic!` if called to construct a cooperative version.)
 
 ### Compatible
 
 Existing crates will stay compatible.
 
-HIGHLY compatible with `const` generic default values. To be explained here.
+HIGHLY compatible with `const` generic default values. If a crate doesn't specify `COOP_PREFERRED`, it will work with whatever `COOP_PREFERRED` the consumer crate chooses.
+TODO explain more.
 
 ## Scope & Status
 
