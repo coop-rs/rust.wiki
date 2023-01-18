@@ -72,11 +72,21 @@ Questions
 - about names of new methods (`Vec::new_co`)
 - when adding the preference flag to structs/enums/traits that currently only work with the `global` allocator, should we add the allocator generic parameter (and related methods that accept the allocator instance, similar to the existing `Vec::new_in`), too?
 
+### Application complexity
+
+Types with different `COOP_PREFERRED` are not compatible.
+
+"Downgrading" from a "cooperative" type to its "non-cooperative" version is zero cost.
+
+However, "upgrading" is not possible. That's unless we make the "cooperative" version always check its metadata to be non-null first. (That would have a fallback to non-cooperative allocator API.)
+
 ### Safety
 
 HIGHLY safe. To be explained here.
 
 ### Compatible
+
+Existing crates will stay compatible.
 
 HIGHLY compatible with `const` generic default values. To be explained here.
 
