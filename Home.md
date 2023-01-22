@@ -2,11 +2,14 @@
 
 ### Summary
 
-- Highly controversial.
-- Possibly not much beneficial.
-- Aiming to improve (CPU) cache usage.
-- Hoping for (but less likely so) to decrease CPU cycles).
-- For heap (de)allocation/resizing in Rust. (Specific/only applicable to Rust - or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators, plus some good `const` generics...).
+- Primary goal: Improve (CPU) cache usage.
+- Secondary goal (but less likely): Decrease CPU cycles.
+- Benefits not clear yet - to be benchmarked.
+- Hopefully backwards compatible.
+- For any application using heap (whether `std` or `no_std`).
+- Controversial:
+ - Wide changes to Rust's `core` and `alloc` (and hence `std`, if used in `std` applications).
+ - Hooking into/exposing the allocator's internals, and depending on the language & libraries to ensure data consistency. Hence, Rust is the ideal language for this. (Probably possible also in languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html), with support for custom allocators & good `const` generics...).
 
 ### Disambiguation
 
