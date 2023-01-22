@@ -6,7 +6,7 @@
 - Possibly not much beneficial.
 - Aiming to improve (CPU) cache usage.
 - Hoping for (but less likely so) to decrease CPU cycles).
-- For heap (de)allocation/resizing in Rust. (Specific/only applicable to Rust - or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators, plus some good generics...).
+- For heap (de)allocation/resizing in Rust. (Specific/only applicable to Rust - or languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html) and with support for custom allocators, plus some good `const` generics...).
 
 ### Disambiguation
 
