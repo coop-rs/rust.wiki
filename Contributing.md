@@ -9,7 +9,7 @@ If suggesting steps to take, give practical tips/examples/references (like `git`
 
 ## Branches
 
-Currently, development is done on branch [vec_mvp_2](https://github.com/coop-rs/rust/tree/vec_mvp_2).
+As of early 2023, development is done on branch [02_vec](https://github.com/coop-rs/rust/tree/02_vec).
 However, that branch is rebased on
 [rust-lang/rust](https://github.com/rust-lang/rust)'s master (every few days), and force pushed!
 Hence, don't fork nor base any commits off `vec_mvp_2` branch (without former arrangement), otherwise
@@ -17,7 +17,7 @@ your fork or changes will be orphaned and you'd have to manually rebase them.
 
 Instead, if you'd like to fork
 [coop-rs/rust](https://github.com/coop-rs/rust), or create pull requests, please connect first
-(file/respond to an issue, or a discussion).
+(start/respond to an issue, or a discussion).
 
 ## See also
 
