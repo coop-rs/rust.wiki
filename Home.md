@@ -2,10 +2,10 @@
 
 ### Summary
 
-- Primary goal: Improve (CPU) cache usage.
+- Primary goal: Improve (CPU) cache usage on de-allocation.
 - Secondary goal (but less likely): Decrease CPU cycles.
-- Benefits not clear yet - to be benchmarked.
-- Hopefully backwards compatible.
+- Benefits not confirmed yet - to be benchmarked.
+- Backwards compatible.
 - For any application using heap (whether `std` or `no_std`).
 - Controversial:
  - Wide changes to Rust's `core` and `alloc` (and hence `std`, if used in `std` applications).
@@ -67,7 +67,9 @@ Then change the **minimum** "pure" data size (in `RawVec::grow_amortized`, initi
 
 Whether a type is "cooperative" is highly configurable with `const` generics. The user (developer) provides value of a `const` generic `bool` parameter called `COOP_PREFERRED`. That indicates whether this type should use cooperative (de)allocation.
 
-There are also "weighted" versions (for `Vec` such version is `WeVec` - name can be discussed). Such types accept an integral `const` generic "weight" (suggested `u8`). Then the actual `rustc` target, and/or some configuration parameter (to be discussed), specify the threshold. "Weighted" types with their "weight" above the threshold operate as "cooperative"; otherwise they operate as "non-cooperative".
+There can also be "weighted" versions (for `Vec` such version is `WeVec` - name can be discussed). Such types accept an integral `const` generic "weight" (suggested `u8`). Then the actual `rustc` target, and/or some configuration parameter (to be discussed), specify the threshold. "Weighted" types with their "weight" above the threshold operate as "cooperative"; otherwise they operate as "non-cooperative".
+
+However, we don't have "weighted" types yet. As of early 2023, they would depend on `#![feature(generic_const_exprs)]`, which would be enforced on any consumer crates, too. Give thumbs up to its [tracking issue](https://github.com/rust-lang/rust/issues/76560), please.
 
 If the user doesn't provide a `const` generic parameter `COOP_PREFERRED`, then the type uses its default. Again, that will (hopefully) be configurable per build (or at least per target).
 
@@ -80,7 +82,7 @@ However, most of the work in Rust (`alloc`/`std` and `core`) is about storing an
 This affects a lot of `Vec, VecDeque` (and RawVec`) in `library/alloc` (which is aliased to `library/std`). Implementing this for `String`  affects `Cow` and `ToOwned` (in `library/core`), too.
 
 Questions
-- Names of new methods (`Vec::new_co`) and types (`WeVec - see above)...
+- Names of new methods (`Vec::new_co`) and types (`CoVec, ...` - see above)...
 - There are smart pointers (and similar/related) structs/enums/traits that currently only work with the `global` allocator (for example, `String`). When adding the `COOP_PREFERRED` preference flag, should we add the allocator generic parameter, too? (Then we'd need related methods that accept the allocator instance, similar to the existing `Vec::new_in`.) If we ever want this, it has to be now.
 
 ### Application complexity
