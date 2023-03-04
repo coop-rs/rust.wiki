@@ -3,9 +3,7 @@
 Please, share any relevant insight. See [Issues](https://github.com/coop-rs/rust/issues) or
 [Discussions](https://github.com/coop-rs/rust/discussions).
 
-If steering this, share references to data, facts or benchmarks, or at least examples.
-
-If suggesting steps to take, give practical tips/examples/references (like `git` subcommands; `fn` or `struct` names...) rather than just abstract terms. (Life is too short.)
+If steering this, share references to data, facts, benchmarks, steps or at least examples.
 
 ## Branches
 
