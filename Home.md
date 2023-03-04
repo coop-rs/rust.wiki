@@ -109,8 +109,8 @@ TODO explain more.
 
 ## Scope & Status
 
-- Primarily, and initially, `Vec`, `VecDeque` and `RawVec` (MVP complete, not tested, not benchmarked).
-- Possibly `String` and related ([`Cow`](https://doc.rust-lang.org/nightly/alloc/borrow/enum.Cow.html), [`ToOwned`](https://doc.rust-lang.org/nightly/alloc/borrow/trait.ToOwned.html)).  (MVP mostly complete, not tested, not benchmarked. Please help.)
+- Primarily, and initially, `Vec`, `VecDeque` and `RawVec` (MVP mostly complete, not tested, not benchmarked. Please help.).
+- Possibly `String` and related ([`Cow`](https://doc.rust-lang.org/nightly/alloc/borrow/enum.Cow.html), [`ToOwned`](https://doc.rust-lang.org/nightly/alloc/borrow/trait.ToOwned.html)). `String`: Should it get an `Allocator` optional generic parameter, too?
 - Hopefully [`HashMap`](https://doc.rust-lang.org/nightly/std/collections/hash_map/struct.HashMap.html)/[`HashSet`](https://doc.rust-lang.org/nightly/std/collections/hash_set/struct.HashSet.html), [`BTreeMap`](https://doc.rust-lang.org/nightly/alloc/collections/btree_map/struct.BTreeMap.html)/[`BTreeSet`](https://doc.rust-lang.org/nightly/alloc/collections/btree_set/struct.BTreeSet.html))
 - Unlikely (possible, but with little benefit - as per above), and would need major changes in the compiler: `Box`, `Rc`, `Arc`.
 
@@ -123,3 +123,4 @@ See [Contributing](Contributing).
 - Reported and minimized a false positive warning [rust-lang/rust #106545](https://github.com/rust-lang/rust/issues/106545) (which got fixed in `nightly` in January 2023).
 - Reported and minimized a defect [rust-lang/rustfmt #5691](https://github.com/rust-lang/rustfmt/issues/5691) (originally I noticed and reported it in `rust-lang`'s `tidy` script [rust-lang/rust #107610](https://github.com/rust-lang/rust/issues/107610)).
 - Reported and narrowed down VS Code showing obsolete source code [microsoft/vscode #175007](https://github.com/microsoft/vscode/issues/175007).
+- Reported and minimized a confusing defect [rust-lang/rustfmt #108725](https://github.com/rust-lang/rust/issues/108725) about recursive generic type parameters.
