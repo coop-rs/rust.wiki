@@ -7,7 +7,7 @@ If steering this, share references to data, facts, benchmarks, steps or at least
 
 ## Branches
 
-As of February 2023, development is done on branch [06_vec_macroed_squash_fmt_workaround](https://github.com/coop-rs/rust/tree/06_vec_macroed_squash_fmt_workaround). Its draft PR is https://github.com/rust-lang/rust/pull/108274.
+As of February 2023, development is done on branch [07_vec_macroed_squash_fmt_workaround](https://github.com/coop-rs/rust/tree/07_vec_macroed_squash_fmt_workaround). Its draft PR is https://github.com/rust-lang/rust/pull/108274 - TO BE REPLACED.
 
 However, that branch is rebased on
 [rust-lang/rust](https://github.com/rust-lang/rust)'s master (every few days), and force pushed!
