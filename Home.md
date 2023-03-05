@@ -124,3 +124,4 @@ See [Contributing](Contributing).
 - Reported and minimized a defect [rust-lang/rustfmt #5691](https://github.com/rust-lang/rustfmt/issues/5691) (originally I noticed and reported it in `rust-lang`'s `tidy` script [rust-lang/rust #107610](https://github.com/rust-lang/rust/issues/107610)).
 - Reported and narrowed down VS Code showing obsolete source code [microsoft/vscode #175007](https://github.com/microsoft/vscode/issues/175007).
 - Reported and minimized a confusing defect [rust-lang/rustfmt #108725](https://github.com/rust-lang/rust/issues/108725) about recursive generic type parameters.
+- Reported and minimized a defect [rust-lang/rust #108751](https://github.com/rust-lang/rust/issues/108751) about invariant detection for recursive types with generic parameter(s).
