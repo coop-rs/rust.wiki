@@ -9,14 +9,11 @@ If steering this, share references to data, facts, benchmarks, steps or at least
 
 As of March 2023, development is done on branch [07_vec_macroed_squash_fmt_workaround](https://github.com/coop-rs/rust/tree/07_vec_macroed_squash_fmt_workaround). Its draft PR is [rust-lang/rust #108761](https://github.com/rust-lang/rust/pull/108761).
 
-However, that branch is rebased on
+However, that branch gets rebased on
 [rust-lang/rust](https://github.com/rust-lang/rust)'s master (every few days), and force pushed!
-Hence, don't fork nor base any commits off `vec_mvp_2` branch (without former arrangement), otherwise
-your fork or changes will be orphaned and you'd have to manually rebase them.
-
-Instead, if you'd like to fork
-[coop-rs/rust](https://github.com/coop-rs/rust), or create pull requests, please connect first
-(start/respond to an issue, or a discussion).
+Hence, if you'd like to fork [coop-rs/rust](https://github.com/coop-rs/rust), or create pull
+requests, please connect first (start/respond to an issue, or a discussion). Otherwise your fork
+or changes will be orphaned and you'd have to manually rebase them.
 
 ## See also
 
