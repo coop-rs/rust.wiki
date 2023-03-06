@@ -125,3 +125,9 @@ See [Contributing](Contributing).
 - Reported and narrowed down VS Code showing obsolete source code [microsoft/vscode #175007](https://github.com/microsoft/vscode/issues/175007).
 - Reported and minimized a confusing defect [rust-lang/rustfmt #108725](https://github.com/rust-lang/rust/issues/108725) about recursive generic type parameters.
 - Reported and minimized a defect [rust-lang/rust #108751](https://github.com/rust-lang/rust/issues/108751) about invariant detection for recursive types with generic parameter(s).
+
+## Help, please
+Please,
+- upvote/help move forward the above issues (in #Side_Fruit),
+- upvote/help move forward [rust-lang/rust #76560](https://github.com/rust-lang/rust/issues/76560) for `generic_const_exprs`,
+- suggest how to benchmark this fast on x64 Linux.
