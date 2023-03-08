@@ -125,6 +125,7 @@ See [Contributing](Contributing).
 - Reported and narrowed down VS Code showing obsolete source code [microsoft/vscode #175007](https://github.com/microsoft/vscode/issues/175007).
 - Reported and minimized a confusing defect [rust-lang/rustfmt #108725](https://github.com/rust-lang/rust/issues/108725) about recursive generic type parameters.
 - Reported and minimized a defect [rust-lang/rust #108751](https://github.com/rust-lang/rust/issues/108751) about invariant detection for recursive types with generic parameter(s).
+- Worked out and documented [steps on how to debug `rust-lang` internals](https://github.com/rust-lang/rustc-dev-guide/issues/443#issuecomment-1459651132) in GDB and VS Code. (That is much more work than debugging ordinary Rust applications.)
 
 ## Help, please
 Please,
