@@ -2,7 +2,7 @@
 
 ### Summary
 
-- Primary goal: Improve (CPU) cache usage on de-allocation.
+- Primary goal: Improve (CPU) cache usage on de-allocation and resize.
 - Secondary goal (but less likely): Decrease CPU cycles.
 - Benefits not confirmed yet - to be benchmarked.
 - Backwards compatible.
