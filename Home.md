@@ -127,6 +127,7 @@ See [Contributing](Contributing).
 - Reported and minimized a defect [rust-lang/rust #108751](https://github.com/rust-lang/rust/issues/108751) about invariant detection for recursive types with generic parameter(s).
 - Worked out and documented [rust-lang/rustc-dev-guide #443](https://github.com/rust-lang/rustc-dev-guide/issues/443#issuecomment-1459651132): Steps on how to debug `rust-lang` internals in GDB and VS Code. (That is much more work than debugging ordinary Rust applications.)
 - Reported [rust-lang/std-dev-guide #53](https://github.com/rust-lang/std-dev-guide/issues/53) about println-debugging `library/alloc` and `library/core`.
+- Reported [rust-lang/rust #109190](https://github.com/rust-lang/rust/issues/109190) about better automated local documentation checks.
 
 ## Help, please
 Please,
