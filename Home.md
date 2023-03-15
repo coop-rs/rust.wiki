@@ -5,7 +5,7 @@
 - Primary goal: Improve (CPU) cache usage on de-allocation and resize.
 - Secondary goal (but less likely): Decrease CPU cycles.
 - Benefits not confirmed yet - to be benchmarked.
-- Backwards compatible.
+- Backwards compatible (both source code & binary if using defaults).
 - For any application using heap (whether `std` or `no_std`).
 - Controversial:
  - Wide changes to Rust's `core` and `alloc` (and hence `std`, if used in `std` applications).
