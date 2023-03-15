@@ -8,8 +8,9 @@
 - Backwards compatible (both source code & binary if using defaults).
 - For any application using heap (whether `std` or `no_std`).
 - Controversial:
- - Wide changes to Rust's `core` and `alloc` (and hence `std`, if used in `std` applications).
- - Hooking into/exposing the allocator's internals, and depending on the language & libraries to ensure data consistency. Hence, Rust is the ideal language for this. (Probably possible also in languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html), with support for custom allocators & good `const` generics...).
+  - Wide changes to Rust's `core` and `alloc` (and hence `std`, if used in `std` applications).
+  - Beneficial only with allocators that support it (but fallbacks to default for any classic allocators).
+  - Hooking into/exposing the allocator's internals, and depending on the language & libraries to ensure data consistency. Hence, Rust is the ideal language for this. (Probably possible also in languages/methodologies with [RAII](https://doc.rust-lang.org/rust-by-example/scope/raii.html), with support for custom allocators & good `const` generics...).
 
 ### Disambiguation
 
