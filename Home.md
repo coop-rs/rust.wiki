@@ -129,6 +129,7 @@ See [Contributing](Contributing).
 - Worked out and documented [rust-lang/rustc-dev-guide #443](https://github.com/rust-lang/rustc-dev-guide/issues/443#issuecomment-1459651132): Steps on how to debug `rust-lang` internals in GDB and VS Code. (That is much more work than debugging ordinary Rust applications.)
 - Reported [rust-lang/std-dev-guide #53](https://github.com/rust-lang/std-dev-guide/issues/53) about println-debugging `library/alloc` and `library/core`.
 - Reported [rust-lang/rust #109190](https://github.com/rust-lang/rust/issues/109190) about better automated local documentation checks.
+- Identified and reported [rust-lang/rust #109407](https://github.com/rust-lang/rust/issues/109407) about rinning tests in `mir-opt`.
 
 ## Help, please
 Please,
